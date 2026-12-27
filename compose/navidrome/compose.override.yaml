@@ -1,0 +1,13 @@
+services:
+  navidrome:
+    environment:
+      ND_LISTENBRAINZ_ENABLED: "true"
+      ND_LISTENBRAINZ_BASEURL: "http://maloja:42010/apis/listenbrainz/1/"
+    networks:
+      default:
+        gw_priority: 1
+      scrobble: {}
+
+networks:
+  scrobble:
+    external: true

@@ -1,0 +1,25 @@
+services:
+  maloja:
+    image: krateng/maloja@sha256:98a1f0cb0aa21dea8eef92302cace537b88e6e07118db84afd5c51ec5abf7442
+    container_name: maloja
+    restart: unless-stopped
+    environment:
+      MALOJA_DATA_DIRECTORY: /mljdata
+      PUID: "1000"
+      PGID: "1000"
+    ports:
+      - "${TAILSCALE_IP}:42010:42010"
+    volumes:
+      - ./data:/mljdata
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 300m
+    networks:
+      - scrobble
+
+networks:
+  scrobble:
+    name: scrobble
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

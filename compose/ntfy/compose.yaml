@@ -1,0 +1,19 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    container_name: ntfy
+    command: serve
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "2586:2586"
+    environment:
+      TZ: America/Toronto
+      NTFY_LISTEN_HTTP: ":2586"
+      NTFY_BASE_URL: "http://${TAILSCALE_IP}:2586"
+      NTFY_UPSTREAM_BASE_URL: "https://ntfy.sh"
+      NTFY_CACHE_FILE: /data/cache.db
+      NTFY_AUTH_FILE: /data/user.db
+      NTFY_AUTH_DEFAULT_ACCESS: deny-all
+    volumes:
+      - ./data:/data
