@@ -53,6 +53,18 @@ Navidrome can send plays to any ListenBrainz-compatible server. Here it sends th
 
 Maloja sits on a Docker network with outbound internet switched off (`enable_ip_masquerade: "false"`) and is published only on the Tailscale address. Its stats pages open without a login, so don't expose it any wider than that.
 
+## Encrypted DNS
+
+AdGuard Home sends its lookups to Cloudflare over DNS-over-HTTPS (DoH), so my internet provider can't read them. This covers every device that uses AdGuard for DNS, including my phone and laptop away from home over Tailscale.
+
+If you set this up, check **Fallback DNS servers** in AdGuard's DNS settings. Leave it empty or use only encrypted servers (`https://` or `tls://`). A plain IP address there can send lookups out unencrypted.
+
+What it doesn't do:
+
+- **It doesn't hide everything from the provider.** They still see the IP addresses you connect to, and often the site name when a connection starts.
+- **It moves trust, it doesn't remove it.** Cloudflare sees the lookups instead.
+- **It doesn't protect data a company already holds about you,** such as your account details with a phone or internet provider.
+
 ## Music scripts
 
 These run on my main laptop, not the server. The laptop holds the master copy of the music, and the server gets an exact mirror.
